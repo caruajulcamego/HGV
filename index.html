@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RADIO HGV SANTA CRUZ</title>
+
+  <!-- Fuente e iconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- imagen donde aparece al cargar navegador -->
+  
+    <link rel="icon" href="img/micro especial.JPG" type="image/png">
+
+  <!-- Estilos separados -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Topbar: fecha y reloj -->
+    <div class="topbar">
+      <div class="fecha" id="fechaTexto">LUNES, 01 ENERO, 2025</div>
+         
+      
+      <div class="reloj-box">
+        <div class="reloj-card">
+          <canvas id="clock"></canvas>
+          <div class="clock-info">
+            <div class="clock-label" id="horaTexto">00:00:00</div>
+            <div class="clock-sub">Hora local</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header con logo + texto/imagen debajo del nombre -->
+    <div class="header">
+      <div class="logo" title="Logo - reemplaza la imagen en CSS"></div>
+      <div class="contacto">
+        <div class="brand">
+          <div class="brand-title">RADIO HGV SANTA CRUZ 1250 AM 98.5 FM</div>
+          <div class="brand-sub">2 Frecuencias Importantes En Tu Vida</div>
+
+          <!-- AQUI la imagen + texto debajo (según lo pediste) -->
+          <div class="brand-below">
+            <img src="img/HGV.jpg" alt="Imagen debajo del logo" class="below-img">
+            <div class="below-text">¡Musica Variada ,Noticias Y Programas Educativos!</div>
+          </div>
+
+        </div>
+        <div class="tel">CONTACTO: <span class="tel-num">985 217 820</span></div>
+      </div>
+    </div>
+
+   
+    <!-- Navigation (submenus por hover) -->
+<!-- Navigation -->
+<nav class="topnav" aria-label="Navegación principal">
+
+  <!-- Inicio -->
+  <div class="menu-item">
+    <a href="index.html"><i class="fa fa-home"></i> INICIO</a>
+  </div>
+
+  <!-- Noticias con submenu -->
+  <div class="menu-item has-sub">
+    <a href="#"><i class="fa fa-newspaper"></i> QUIENES SOMOS</a>
+    <div class="submenu" aria-hidden="true">
+      <a href="local.html"><i class="fa fa-forward"></i> Mision</a>
+      <a href="nacional.html"><i class="fa fa-play-circle"></i> Vision</a>
+     
+    </div>
+  </div>
+
+  <!-- Galería con submenu -->
+  <div class="menu-item has-sub">
+    <a href="#"><i class="fa fa-images"></i> GALERÍA</a>
+    <div class="submenu" aria-hidden="true">
+      <a href="fotos.html"><i class="fa fa-camera"></i> Fotos</a>
+      <a href="videos.html"><i class="fa fa-video"></i> Videos</a>
+    </div>
+  </div>
+
+  <!-- Contacto -->
+  <div class="menu-item">
+    <a href="contacto.html"><i class="fa fa-envelope"></i> CONTACTO</a>
+  </div>
+
+  <!-- Galería con noticias -->
+  <div class="menu-item has-sub">
+    <a href="#"><i class="fa fa-newspaper"></i> NOTICIAS</a>
+    <div class="submenu" aria-hidden="true">
+      <a href="locales.html"><i class="fa fa-city"></i> Locales</a>
+      <a href="nacionales.html"><i class="fa fa-flag"></i> Nacionales</a>
+       <a href="internacionales.html"><i class="fa fa-forward"></i> Internacionales</a>
+    </div>
+  </div>
+
+  <!-- Botón hamburguesa (solo móvil) -->
+  <div class="hamburger">
+  <i class="fa fa-bars"></i>
+</div>
+
+</nav>
+
+    <!-- Hero / Slider (con botones prev/next) -->
+    <div class="hero">
+      <div class="slides" id="heroSlides">
+        <div class="slide active" style="background-image:url('img/consola.avif')" aria-hidden="false"></div>
+        <div class="slide" style="background-image:url('img/imagen.png')" aria-hidden="true"></div>
+        <div class="slide" style="background-image:url('img/micro-audio.jpg')" aria-hidden="true"></div>
+        <div class="slide" style="background-image:url('img/micro01.jpg')" aria-hidden="true"></div>
+        <div class="slide" style="background-image:url('img/microphone.jpg')" aria-hidden="true"></div>
+         <div class="slide" style="background-image:url('img/consola01.webp')" aria-hidden="true"></div>
+      </div>
+
+      <!-- Botones visibles sobre el slider -->
+      <button class="slider-btn prev" id="prevSlide" aria-label="Anterior"><i class="fa fa-chevron-left"></i></button>
+      <button class="slider-btn next" id="nextSlide" aria-label="Siguiente"><i class="fa fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Main: 3 columnas -->
+    <div class="main">
+
+      <!-- Columna izquierda: reproductor -->
+      <div class="card player">
+        <div class="cover" id="cover" style="background-image:url('img/microphone.jpg')"></div>
+        <div class="title" id="trackTitle">ESTAS ESCUCHANDO: -</div>
+
+        <div class="controls">
+          <button id="btnPrev" title="Anterior"><i class="fa fa-backward"></i></button>
+          <button id="btnPlay" title="Play/Pausa"><i class="fa fa-play-circle fa-2x"></i></button>
+          <button id="btnNext" title="Siguiente"><i class="fa fa-forward"></i></button>
+        </div>
+
+        <div class="vol">
+          <i class="fa fa-volume-down"></i>
+          <input id="volRange" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volumen">
+          <button id="muteBtn" title="Silenciar"><i class="fa fa-volume-high"></i></button>
+        </div>
+
+        <div class="live-chip">
+          <div class="live-text">Live</div>
+          <div class="freq">1250 AM</div>
+        </div>
+
+        <div class="socials">
+          <a href="https://web.facebook.com/RADIOHGV/?_rdc=1&_rdr#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <!-- audio element (invisible) -->
+        <audio id="radioStream" preload="none" crossorigin="anonymous"></audio>
+
+        <div class="player-note">Controles: Play / Pausa / Volumen</div>
+      </div>
+
+      <!-- Columna central: envia saludos -->
+      <div class="card">
+        <h3>🎙️ ENVIA TUS SALUDOS</h3>
+
+        <div class="saludos" id="saludosList" aria-live="polite">
+          <!-- lista de saludos renderizados via JS -->
+        </div>
+
+        <div class="form">
+          <input id="nombre" placeholder="Nombre (mín 3 caracteres)" aria-label="Nombre" />
+          <textarea id="mensaje" rows="3" placeholder="Tu mensaje (mín 5 caracteres)" aria-label="Mensaje"></textarea>
+          <div class="form-actions">
+            <button id="enviarSaludo" class="btn-primary">Enviar saludo</button>
+            <button id="limpiarSaludos" class="btn-danger">Limpiar guardados</button>
+          </div>
+          <div id="formMsg" class="form-msg" role="status"></div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: fans / imagen circular -->
+      <div class="card panel-right">
+        <h4>FANS EN FACEBOOK</h4>
+        <div class="fan-card">
+          <img src="img/HGV.jpg" alt="fan" class="fan-img">
+        </div>
+        <div class="follow">
+          <a href="https://web.facebook.com/RADIOHGV/?_rdc=1&_rdr" class="btn-fb"><i class="fab fa-facebook"></i> Seguir página</a>
+        </div>
+      </div>
+
+    </div> <!-- /main -->
+
+    <!-- Top video + promo -->
+    <div class="main extra">
+  <div class="card video" style="grid-column:1 / span 2">
+    <h4><i class="fa fa-play-circle"></i>  VIDEO MAS SONADA DE LA SEMANA</h4>
+    
+    <!-- Video local en vez de YouTube -->
+    <video id="galeriaVideo" controls width="100%" poster="imagenes/preview.jpg">
+      <source src="videos/hnos diaz.mp4" type="video/mp4">
+      Tu navegador no soporta video en HTML5.
+    </video>
+  </div>
+</div>
+
+
+<!-- CONTENEDOR GENERAL DE PORTADA -->
+<section class="portada">
+    <!-- Título de la sección -->
+    <h2 class="titulo-seccion">Noticias</h2>
+
+    <!-- Contenedor de todas las noticias -->
+    <div class="portada-grid">
+        
+        <!-- Tarjeta de noticia 1 -->
+        <div class="portada-card">
+            <img src="img/noticia01.webp" alt="Noticia 1">
+            <h3>Schialer dice que fue "exitosa" la participación de la presidenta en la ONU y aclara su frase sobre puerto de Chancay’</h3>
+           <p class="fechas">📅 27 de septiembre de 2025</p>
+        </div>
+
+        <!-- Tarjeta de noticia 2 -->
+        <div class="portada-card">
+            <img src="img/noticia02.webp" alt="Noticia 2">
+            <h3>Caos en la Panamericana Norte: buses de la Línea 41 se movilizaron en caravana exigiendo seguridad para transportistas</h3>
+            <p class="fechas">📅 27 de septiembre de 2025</p>
+        </div>
+
+        <!-- Tarjeta de noticia 3 -->
+        <div class="portada-card">
+            <img src="img/noticia03.webp" alt="Noticia 3">
+            <h3>Santa Anita: buscan a joven de 22 años que desapareció tras salir de su casa</h3>
+            <p class="fechas">📅 27 de septiembre de 2025</p>
+        </div>
+
+        <!-- Tarjeta de noticia 4 -->
+        <div class="portada-card">
+            <img src="img/noticia04.webp" alt="Noticia 4">
+            <h3>Alerta naranja en Lima y otras 10 regiones de la costa por vientos "de moderada a fuerte intensidad"</h3>
+            <p class="fechas">📅 27 de septiembre de 2025</p>
+        </div>
+
+
+        <!-- Tarjeta de noticia 5 -->
+        <div class="portada-card">
+            <img src="img/noticia05.webp" alt="Noticia 5">
+            <h3>usticia de Paraguay dictó prisión preventiva para Erick Moreno, alias 'El Monstruo'</h3>
+            <p class="fechas">📅 27 de septiembre de 2025</p>
+        </div>
+
+        <!-- Tarjeta de noticia 6 -->
+        <div class="portada-card">
+            <img src="img/noticia06.webp" alt="Noticia 6">
+            <h3>Trujillo: niña con habilidades diferentes busca a su mascotita que desapareció hace 16 días</h3>
+            <p class="fechas">📅 27 de septiembre de 2025</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h4>Radio HGV</h4>
+                <p>Transmite desde la provinvia de santa cruz</p>
+                <p>Cel: 985 217 820</p>
+                
+               
+            </div>
+            <div>
+                <h4>98.5 FM : 1250 AM</h4>
+                <p>2 Frecuencias Importantes En Tu Vida</p>
+                
+            </div>
+            <div>
+                <h4>Diseñado Por:</h4>
+                <p>Ronal Caruajulca Mego</p>
+                <p>Todos los Derechos Reservados</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <i class="fas fa-play-circle"></i> Radio HGV - ME GUSTA!!!
+        </div>
+    </footer>
+
+  <!-- Scripts separados -->
+  <script src="js/scripts.js"></script>
+</body>
+</html>
